@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornada Art Nouveau - 8º Ano</title>
+  <link rel="preconnect" href="https://commons.wikimedia.org">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ornament ornament-left" aria-hidden="true"></div>
+  <div class="ornament ornament-right" aria-hidden="true"></div>
+
+  <main>
+    <section id="home" class="screen screen-active home-screen">
+      <header class="hero">
+        <p class="kicker">Jogo educativo - História da Arte</p>
+        <h1>Jornada Art Nouveau</h1>
+        <p class="intro">Explore cartazes, linhas curvas, flores e artistas que transformaram a arte decorativa no fim do século XIX.</p>
+        <button id="startJourney" class="primary-button">Entrar na Jornada</button>
+      </header>
+
+      <section class="gallery" aria-label="Galeria de obras Art Nouveau">
+        <article class="art-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alphonse_Mucha_-_Zodiac%2C_1869.jpg?width=700" alt="Zodiac, de Alphonse Mucha">
+          <div>
+            <h2>Zodiac</h2>
+            <p class="artist">Alphonse Mucha, 1896</p>
+            <p>Curiosidade: a obra foi criada como calendário e virou um dos exemplos mais conhecidos do estilo de Mucha.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Privat-Livemont_-_Absinthe_Robette%2C_1896.jpg?width=700" alt="Absinthe Robette, de Privat Livemont">
+          <div>
+            <h2>Absinthe Robette</h2>
+            <p class="artist">Privat Livemont, 1896</p>
+            <p>Curiosidade: cartazes comerciais também eram considerados arte e ajudavam a espalhar o Art Nouveau pelas cidades.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jane_Avril_by_Henri_de_Toulouse-Lautrec_1892.jpg?width=700" alt="Jane Avril, de Henri de Toulouse-Lautrec">
+          <div>
+            <h2>Jane Avril</h2>
+            <p class="artist">Henri de Toulouse-Lautrec, 1892</p>
+            <p>Curiosidade: o uso de contornos fortes e composição ousada aproximou o cartaz moderno das artes gráficas.</p>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Peacock_Skirt_-_Aubrey_Beardsley.jpg?width=700" alt="The Peacock Skirt, de Aubrey Beardsley">
+          <div>
+            <h2>The Peacock Skirt</h2>
+            <p class="artist">Aubrey Beardsley, 1893</p>
+            <p>Curiosidade: Beardsley explorava preto, branco e linhas sinuosas com forte influência das gravuras japonesas.</p>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section id="game" class="screen game-screen" aria-live="polite">
+      <header class="game-header">
+        <div>
+          <p class="kicker">Fase <span id="phaseNumber">1</span></p>
+          <h2 id="phaseTitle">Trilha dos Elementos</h2>
+        </div>
+        <div class="score-panel">
+          <span>Pontos</span>
+          <strong id="score">0</strong>
+        </div>
+      </header>
+
+      <section class="status-strip">
+        <div>
+          <span>Casa atual</span>
+          <strong id="currentCell">1</strong>
+        </div>
+        <div>
+          <span>Objetivo</span>
+          <strong id="totalCells">10</strong>
+        </div>
+        <div>
+          <span>Acertos</span>
+          <strong id="hits">0</strong>
+        </div>
+      </section>
+
+      <section class="board-wrap">
+        <ol id="board" class="board" aria-label="Trilha do jogo"></ol>
+      </section>
+
+      <section class="play-panel">
+        <div class="wheel-box">
+          <div id="wheel" class="wheel" aria-label="Roleta">
+            <span>+1</span>
+            <span>+2</span>
+          </div>
+          <button id="spinButton" class="secondary-button">Girar Roleta</button>
+        </div>
+
+        <div class="question-box">
+          <p id="turnInfo" class="turn-info">Gire a roleta para receber uma pergunta.</p>
+          <h3 id="questionText">Prepare-se para a jornada.</h3>
+          <div id="answers" class="answers"></div>
+          <p id="feedback" class="feedback"></p>
+        </div>
+      </section>
+    </section>
+
+    <section id="phaseComplete" class="screen modal-screen">
+      <div class="result-panel">
+        <p class="kicker">Fase 1 concluída</p>
+        <h2>Você liberou a Fase 2</h2>
+        <p>Agora a trilha terá 15 casas e perguntas mais difíceis sobre contexto histórico, linguagem visual e artistas.</p>
+        <button id="startPhaseTwo" class="primary-button">Começar Fase 2</button>
+      </div>
+    </section>
+
+    <section id="final" class="screen modal-screen">
+      <div class="result-panel">
+        <p class="kicker">Resultado final</p>
+        <h2 id="finalTitle">Jornada concluída</h2>
+        <p id="finalText"></p>
+        <div class="final-score">
+          <span>Pontuação</span>
+          <strong id="finalScore">0</strong>
+        </div>
+        <button id="restart" class="primary-button">Jogar Novamente</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
